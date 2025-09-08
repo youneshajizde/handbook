@@ -79,6 +79,59 @@ pnpm create next-app dashboard --use-pnpm --typescript --eslint
  - do the same with other projects
 
 
+# Create your first package (UI) Inside packages/ui:
 
- 
+mkdir packages/ui
+cd packages/ui
+pnpm init -y
+
+{
+  "name": "@maverick/ui",
+  "version": "0.1.0",
+  "main": "index.ts",
+  "private": true
+}
+
+and make an example component 
+
+// packages/ui/index.tsx
+import React from "react";
+
+export const Button = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <button className="px-4 py-2 rounded bg-blue-600 text-white">
+      {children}
+    </button>
+  );
+};
+
+
+# Use your package in dashboard
+In apps/dashboard:
+
+
+pnpm add @maverick/ui
+
+
+import { Button } from "@maverick/ui";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Welcome to Maverick 🚀</h1>
+      <Button>Click Me</Button>
+    </main>
+  );
+}
+
+
+
+
+
+# Run everything from root
+
+pnpm install
+pnpm dev
+
+
 
